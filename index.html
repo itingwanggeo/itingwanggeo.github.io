@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-Ting WANG 王奕婷</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5f8b'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EIW%3C/text%3E%3C/svg%3E">
+<!-- preview card when the link is shared (LinkedIn, Line, Facebook, Slack...) -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="I-Ting WANG 王奕婷">
+<meta property="og:description" content="PhD student in geodesy (Academia Sinica & NTU, Université Grenoble Alpes) using InSAR and GNSS to study surface deformation in southwestern Taiwan.">
+<meta property="og:url" content="https://itingwanggeo.github.io/">
+<meta property="og:image" content="https://itingwanggeo.github.io/images/photo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="I-Ting Wang (王奕婷), dual-degree PhD student at Academia Sinica & National Taiwan University (TIGP-ESS) and Université Grenoble Alpes (ISTerre), working on InSAR and crustal deformation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1c1d21; --muted: #64656c; --line: #e6e2d9; --card: #ffffff;
+    --accent: #1f5f8b; --accent-soft: #e6eef5; --chip: #edf2f6;
+    /* cyclic "wrapped phase" palette, as in an interferogram */
+    --fringe: #1f5f8b, #4f8fbd, #9cc4e0, #4f8fbd, #1f5f8b;
+    --fringe-alpha: .16;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", serif;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141518; --fg: #ececec; --muted: #9a9ba2; --line: #2a2c31; --card: #1b1d21;
+            --accent: #82bce3; --accent-soft: #1d2a35; --chip: #22272e; --fringe-alpha: .12; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 var(--serif);
+         -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  html[lang="en"] .zh, html[lang="zh-Hant"] .en { display: none !important; }
+  html[lang="zh-Hant"] body { font-family: var(--sans); font-size: 16px; line-height: 1.8; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; font: 14.5px var(--sans);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; gap: 22px; align-items: center; padding-top: 13px; padding-bottom: 13px; flex-wrap: wrap; }
+  nav .brand { font-weight: 600; color: var(--fg); margin-right: auto; letter-spacing: .01em; }
+  nav .navlinks a { color: var(--muted); position: relative; }
+  nav .navlinks a:hover { color: var(--fg); text-decoration: none; }
+  nav .navlinks a.active { color: var(--accent); }
+  nav .navlinks a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 2px;
+                                  background: var(--accent); border-radius: 2px; }
+  .lang { border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 999px;
+          padding: 4px 13px; font: 13.5px var(--sans); cursor: pointer; transition: border-color .2s, color .2s; }
+  .lang:hover { border-color: var(--accent); color: var(--accent); }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+  /* hero */
+  header.hero { position: relative; isolation: isolate; display: grid; grid-template-columns: 224px 1fr; gap: 40px;
+                padding: 64px 0 44px; align-items: start; }
+  .fringes { /* faint, irregular interferogram-like fringes in the top-right corner */
+    position: absolute; z-index: -1; top: -52px; right: calc((100% - 100vw) / 2);
+    width: 720px; height: 580px; opacity: var(--fringe-alpha); pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 75% 85% at 85% 5%, #000 15%, transparent 78%);
+            mask-image: radial-gradient(ellipse 75% 85% at 85% 5%, #000 15%, transparent 78%); }
+  .photo { width: 224px; aspect-ratio: 4 / 5; border-radius: 18px; padding: 4px; margin-top: 6px;
+           background: linear-gradient(150deg, var(--fringe)); box-shadow: 0 12px 32px rgba(0,0,0,.10); }
+  .photo > img { display: block; width: 100%; height: 100%; border-radius: 14px; border: 3px solid var(--bg);
+                 object-fit: cover; background: var(--chip); }
+  .eyebrow { font: 600 12.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h1 { font-size: 40px; margin: 0 0 14px; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
+  h1 .alt { font-weight: 400; color: var(--muted); font-size: 28px; margin-left: 10px; letter-spacing: 0; }
+  .role { color: var(--muted); margin: 0 0 18px; font: 14.5px/1.7 var(--sans); }
+  .role strong { color: var(--fg); font-weight: 600; }
+  .bio { margin: 0; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; font: 14px var(--sans); margin-top: 22px; }
+  .links a { border: 1px solid var(--line); background: var(--card); padding: 6px 15px; border-radius: 999px;
+             color: var(--fg); transition: border-color .2s, color .2s, transform .2s; }
+  .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; transform: translateY(-1px); }
+  .links a.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .links a.primary:hover { color: var(--bg); filter: brightness(1.08); }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; padding: 0; margin: 18px 0 0; list-style: none; }
+  .tags li { background: var(--accent-soft); color: var(--accent); padding: 3px 12px; border-radius: 999px; font: 500 13px var(--sans); }
+
+  /* sections */
+  section { padding: 40px 0 34px; border-top: 1px solid var(--line); }
+  h2 { font: 600 25px/1.3 var(--serif); color: var(--fg); margin: 0 0 22px; display: flex; align-items: center; gap: 12px; }
+  h2::before { content: ""; width: 28px; height: 4px; border-radius: 4px; flex: none;
+               background: linear-gradient(90deg, var(--fringe)); }
+  html[lang="zh-Hant"] h2 { font-family: var(--sans); font-size: 22px; letter-spacing: .06em; }
+
+  .list { list-style: none; padding: 0; margin: 0; }
+  .row { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 7px 0; }
+  .date { color: var(--muted); font: 13.5px/1.95 var(--sans); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .row strong { font-weight: 600; }
+  .sub { color: var(--muted); font-size: 15px; }
+  .row ul { margin: 4px 0 0; padding-left: 18px; font-size: 15px; }
+
+  /* timeline */
+  .timeline .row > :last-child { position: relative; padding-left: 22px; padding-bottom: 12px; border-left: 2px solid var(--line); }
+  .timeline .row > :last-child::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px;
+                                         border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline .row:first-child > :last-child::before { background: var(--accent); }
+  .timeline .row { padding: 0; }
+
+  /* publications */
+  .pub { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+         padding: 16px 20px 16px 22px; margin-bottom: 14px; overflow: hidden; transition: box-shadow .2s, transform .2s; }
+  .pub::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent); opacity: .7; }
+  .pub:hover { box-shadow: 0 8px 24px rgba(0,0,0,.07); transform: translateY(-1px); }
+  .pub .title { font-weight: 600; line-height: 1.4; margin-bottom: 4px; }
+  .pub .authors { font-size: 15px; }
+  .pub .me, .talk-authors .me { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; font-weight: 600; }
+  .pub .venue { color: var(--muted); font-size: 15px; font-style: italic; }
+  .pub .btns { font: 12.5px var(--sans); margin-top: 8px; display: flex; gap: 8px; }
+  .pub .btns a { border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px; }
+  .pub .btns a:hover { border-color: var(--accent); text-decoration: none; }
+  .award { font: 500 12px var(--sans); background: #fbf0d9; color: #7a5300; padding: 1px 9px; border-radius: 999px; margin-left: 4px; white-space: nowrap; }
+  .award::before { content: "★ "; }
+  @media (prefers-color-scheme: dark) { .award { background: #3a2f17; color: #f0cf8a; } }
+  #talks strong, .talk-authors { display: block; }
+  #talks strong { line-height: 1.45; margin-bottom: 2px; }
+  .talk-authors { font-size: 15px; }
+  .lang-note { font-weight: 400; color: var(--muted); font-size: 15px; }
+  #talks .row { padding: 9px 0; }
+  .status { font: 12px var(--sans); background: var(--chip); padding: 1px 9px; border-radius: 999px; margin-left: 6px; font-style: normal; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .two > div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+  .two h3 { font: 600 14px var(--sans); margin: 0 0 6px; color: var(--accent); }
+  .two p { margin: 0; font-size: 15px; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 4px 0 0; font-size: 15px; }
+  .kv dt { color: var(--muted); font: 13.5px/1.75 var(--sans); }
+  .kv dd { margin: 0; }
+
+  footer { color: var(--muted); font: 13px var(--sans); padding: 30px 0 50px; border-top: 1px solid var(--line); }
+
+  /* gentle reveal on scroll (only when JS runs, and not for reduced motion) */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js section { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    html.js section.seen { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 640px) {
+    nav .navlinks { display: none !important; }
+    header.hero { grid-template-columns: 1fr; padding-top: 34px; gap: 22px; }
+    .fringes { width: 400px; height: 340px; }
+    .photo { width: 168px; margin-top: 0; }
+    h1 { font-size: 32px; }
+    h1 .alt { display: block; margin: 4px 0 0; font-size: 22px; }
+    .row { grid-template-columns: 1fr; gap: 0; }
+    .timeline .row > :last-child { margin-top: 2px; }
+    .two { grid-template-columns: 1fr; }
+  }
+
+  /* hero divider: a displacement time series (slow motion, sudden step, slow motion) that draws itself once */
+  .series { grid-column: 1 / -1; display: block; width: 100%; height: auto; margin: 10px 0 -46px; overflow: visible; }
+  .series polyline { fill: none; stroke: var(--accent); stroke-width: 1.8; opacity: .85; stroke-linejoin: round; stroke-linecap: round; }
+  @media (prefers-reduced-motion: no-preference) {
+    .series { clip-path: inset(0 100% 0 0); animation: series-draw 2.8s cubic-bezier(.4,0,.2,1) .3s forwards; }
+  }
+  @keyframes series-draw { to { clip-path: inset(0 0 0 0); } }
+  #news { border-top: none; }
+
+  /* back-to-top button: appears after scrolling past the top section */
+  .to-top { position: fixed; right: 22px; bottom: 22px; z-index: 20; width: 42px; height: 42px; border-radius: 50%;
+            display: grid; place-items: center; font: 600 18px var(--sans); text-decoration: none;
+            background: var(--card); color: var(--accent); border: 1px solid var(--line);
+            box-shadow: 0 6px 18px rgba(0,0,0,.10);
+            opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s, transform .25s, border-color .2s; }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+  .to-top:hover { border-color: var(--accent); text-decoration: none; }
+
+  /* collapsible long lists */
+  .list .is-hidden { display: none !important; }
+  .more-btn { margin-top: 12px; font: 13px var(--sans); color: var(--accent); background: var(--card);
+              border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer;
+              transition: border-color .2s; }
+  .more-btn:hover { border-color: var(--accent); }
+  .more-btn::after { content: " ▾"; }
+  .more-btn[aria-expanded="true"]::after { content: " ▴"; }
+
+  /* left column of the hero: photo with the profile buttons under it */
+  .hero-side { display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
+  /* line up the bottom of the buttons with the bottom of the research keywords */
+  header.hero { align-items: stretch; }
+  header.hero > div:not(.hero-side) { display: flex; flex-direction: column; }
+  header.hero > div:not(.hero-side) > .tags { margin-top: auto; padding-top: 18px; }
+  .hero-side .links { margin-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero-side .links a { text-align: center; padding: 6px 8px; }
+  @media (max-width: 640px) {
+    .hero-side { display: contents; }               /* on phones: photo, then text, then buttons */
+    .hero-side .links { order: 2; grid-template-columns: repeat(4, auto); justify-content: start; }
+    .series { order: 3; }
+  }
+
+  /* section titles: small line icon instead of the coloured bar */
+  h2::before { width: 22px; height: 22px; border-radius: 0; background: var(--accent); }
+  #news h2::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9'/%3E%3Cpath d='M13.7 21a2 2 0 0 1-3.4 0'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9'/%3E%3Cpath d='M13.7 21a2 2 0 0 1-3.4 0'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #publications h2::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #education h2::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10 12 5 2 10l10 5 10-5z'/%3E%3Cpath d='M6 12v5c3 2 9 2 12 0v-5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10 12 5 2 10l10 5 10-5z'/%3E%3Cpath d='M6 12v5c3 2 9 2 12 0v-5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #experience h2::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolygon points='16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolygon points='16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #talks h2::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z'/%3E%3Cpath d='M19 10v2a7 7 0 0 1-14 0v-2'/%3E%3Cpath d='M12 19v4'/%3E%3Cpath d='M8 23h8'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z'/%3E%3Cpath d='M19 10v2a7 7 0 0 1-14 0v-2'/%3E%3Cpath d='M12 19v4'/%3E%3Cpath d='M8 23h8'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #honors h2::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='7'/%3E%3Cpolyline points='8.2 13.9 7 23 12 20 17 23 15.8 13.9'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='7'/%3E%3Cpolyline points='8.2 13.9 7 23 12 20 17 23 15.8 13.9'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #skills h2::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='16 18 22 12 16 6'/%3E%3Cpolyline points='8 6 2 12 8 18'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='16 18 22 12 16 6'/%3E%3Cpolyline points='8 6 2 12 8 18'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #teaching h2::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+  /* a small radar satellite that now and then flies north-south along the left side of the window.
+     Like a real SAR it is side-looking: the beam leaves the satellite downward and to the right (oblique). */
+  .sat { position: fixed; left: 0; top: 0; z-index: 5; width: 270px; height: 340px; margin: -28px 0 0 -28px;
+         overflow: visible; pointer-events: none; color: var(--accent); opacity: 0; }
+  .sat .beam { transform-box: view-box; transform-origin: 28px 33px;
+               animation: beam 1.6s ease-in-out infinite, sweep 4s ease-in-out infinite; }
+  @keyframes sweep { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  @keyframes beam { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#"><span class="en">I-Ting WANG</span><span class="zh">王奕婷</span></a>
+  <span class="navlinks" style="display:contents">
+    <a href="#publications"><span class="en">Publications</span><span class="zh">著作</span></a>
+    <a href="#education"><span class="en">Education</span><span class="zh">學歷</span></a>
+    <a href="#experience"><span class="en">Experience</span><span class="zh">經歷</span></a>
+    <a href="#talks"><span class="en">Talks</span><span class="zh">發表</span></a>
+    <a href="#honors"><span class="en">Honors</span><span class="zh">獲獎</span></a>
+  </span>
+  <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span class="en">中文</span><span class="zh">English</span></button>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero" id="about">
+    <svg class="fringes" viewBox="0 0 720 580" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="frGrad" gradientUnits="userSpaceOnUse" cx="610" cy="30" r="48" spreadMethod="repeat"
+                        gradientTransform="translate(610 30) rotate(-32) scale(2.1 1) translate(-610 -30)">
+          <stop offset="0" stop-color="#d94a4a"/><stop offset=".17" stop-color="#e8a33d"/><stop offset=".33" stop-color="#6cae4f"/>
+          <stop offset=".5" stop-color="#2fa6b5"/><stop offset=".67" stop-color="#3f6fd1"/><stop offset=".83" stop-color="#9a5bc8"/>
+          <stop offset="1" stop-color="#d94a4a"/>
+        </radialGradient>
+        <filter id="frWarp" x="-15%" y="-15%" width="130%" height="130%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.005 0.008" numOctaves="3" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" scale="80" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+      <rect x="-60" y="-60" width="840" height="700" fill="url(#frGrad)" filter="url(#frWarp)"/>
+    </svg>
+    <div class="hero-side">
+      <div class="photo"><img src="images/photo.jpg" alt="I-Ting Wang at the cliffs of Étretat, France" width="640" height="800"></div>
+      <div class="links">
+        <a class="primary" id="mailBtn" href="#" data-u="70094241d" data-d="wt.ude.utn">Email</a>
+        <a href="https://orcid.org/0009-0008-5771-9768">ORCID</a>
+        <a href="https://github.com/itingwanggeo">GitHub</a>
+        <a href="https://www.linkedin.com/in/iting-wang-43540a251/">LinkedIn</a>
+      </div>
+    </div>
+    <div>
+      <h1><span class="en">I-Ting WANG<span class="alt">王奕婷</span></span><span class="zh">王奕婷<span class="alt">I-Ting WANG</span></span></h1>
+      <p class="role en">
+        Dual-degree PhD Student<br>
+        <strong>Academia Sinica &amp; National Taiwan University</strong> — Taiwan International Graduate Program, Earth System Science (TIGP-ESS)<br>
+        <strong>Université Grenoble Alpes</strong> — ISTerre, Grenoble, France
+      </p>
+      <p class="role zh">
+        雙學位博士生<br>
+        <strong>中央研究院 × 國立臺灣大學</strong> — 臺灣國際研究生學程 地球系統科學學程（TIGP-ESS）<br>
+        <strong>法國格勒諾布爾-阿爾卑斯大學（UGA）</strong> — ISTerre 地球科學研究所
+      </p>
+
+      <p class="bio en">I'm a PhD student in geodesy, using satellite radar (InSAR) and GNSS to study how the Earth's surface deforms.
+        I'm interested in how this deformation varies in space and time, from sudden displacements during earthquakes
+        to slow, steady motion that builds up over years, and in how these signals relate to the faults and structures beneath them.
+        My current work focuses on southwestern Taiwan, a rapidly deforming region where these observations help us
+        better understand earthquake and geological hazards.</p>
+      <p class="bio zh">我是大地測量領域的博士生，運用衛星雷達干涉（InSAR）與 GNSS 研究地表變形。
+        我關注地表變形在空間與時間上的變化，從地震瞬間的位移，到長年累積、緩慢而持續的運動，
+        以及這些訊號如何反映地下的斷層與構造。
+        目前的研究聚焦於變形快速的臺灣西南部，希望透過這些觀測，更深入了解當地的地震與地質災害。</p>
+
+      <ul class="tags">
+        <li class="en">Crustal deformation</li><li class="zh">地殼變形</li>
+        <li>InSAR</li>
+        <li class="en">Geodesy</li><li class="zh">大地測量</li>
+        <li class="en">Earthquake cycle</li><li class="zh">地震循環</li>
+        <li class="en">Remote sensing</li><li class="zh">遙測</li>
+      </ul>
+    </div>
+    <svg class="series" viewBox="0 0 832 50" aria-hidden="true" focusable="false">
+      <polyline points="0,43.9 4,44.8 8,46.2 12,45.9 16,46.5 20,46.9 24,46.3 28,46.9 32,46.8 36,46.7 40,44.9 44,44.6 48,43.5 52,43.9 56,42.9 60,41.0 64,42.0 68,41.4 72,40.4 76,40.1 80,39.2 84,39.1 88,40.4 92,40.0 96,40.8 100,41.6 104,41.9 108,43.4 112,44.0 116,45.3 120,45.2 124,45.8 128,45.6 132,45.9 136,45.3 140,44.6 144,45.3 148,44.6 152,43.6 156,42.5 160,41.0 164,40.1 168,39.5 172,38.5 176,39.4 180,38.5 184,39.2 188,38.5 192,39.9 196,40.2 200,39.2 204,40.3 208,42.2 212,42.2 216,43.8 220,43.3 224,43.2 228,44.5 232,44.9 236,43.9 240,43.4 244,43.4 248,44.0 252,42.9 256,41.0 260,40.4 264,39.3 268,38.5 272,39.1 276,37.5 280,37.8 284,37.3 288,36.8 292,37.9 296,37.2 300,38.5 304,38.2 308,39.4 312,39.7 316,40.6 320,42.5 324,42.8 328,42.3 332,43.7 336,42.6 340,42.9 344,43.5 348,42.7 352,41.2 356,42.1 360,39.9 364,39.2 368,39.3 372,37.7 376,37.0 380,36.0 384,35.7 388,36.3 392,35.7 396,36.4 400,36.3 404,36.9 408,38.4 412,38.3 416,39.1 420,40.4 424,39.8 428,40.4 432,42.2 436,42.3 440,41.4 444,41.3 448,42.0 452,42.0 456,40.1 460,40.8 464,39.9 468,38.6 472,37.4 476,36.1 480,35.3 484,36.4 488,34.7 492,35.3 496,34.4 500,35.6 504,35.5 508,35.4 512,35.8 516,37.4 520,37.0 524,38.0 528,39.3 532,40.4 536,40.4 540,19.1 544,20.1 548,18.4 552,17.6 556,17.4 560,16.9 564,15.3 568,14.5 572,13.8 576,13.2 580,11.5 584,11.0 588,11.3 592,10.9 596,9.9 600,9.8 604,9.6 608,9.0 612,9.2 616,9.7 620,11.9 624,12.1 628,13.2 632,12.1 636,13.7 640,13.9 644,14.6 648,13.9 652,15.0 656,13.1 660,13.5 664,13.2 668,12.8 672,11.7 676,10.8 680,10.1 684,9.5 688,7.8 692,7.8 696,7.7 700,7.4 704,6.6 708,7.3 712,7.8 716,7.7 720,8.3 724,8.6 728,9.6 732,10.4 736,10.1 740,11.7 744,12.8 748,12.9 752,12.7 756,12.0 760,12.4 764,11.7 768,10.9 772,10.9 776,8.8 780,9.2 784,7.1 788,7.3 792,6.4 796,5.4 800,5.8 804,5.2 808,5.4 812,6.1 816,5.2 820,5.2 824,6.3 828,7.7 832,7.5"/>
+    </svg>
+  </header>
+
+  <section id="news">
+    <h2><span class="en">News</span><span class="zh">近期動態</span></h2>
+    <ul class="list" data-collapse="4">
+      <li class="row"><span class="date">Oct 2026</span>
+        <span class="en">Peer Recognition Award at the 2nd TIGP-ESS Student Poster Presentation Competition, Academia Sinica.</span>
+        <span class="zh">於中央研究院第二屆 TIGP-ESS 學生海報競賽獲得人氣獎。</span></li>
+      <li class="row"><span class="date">Oct 2026</span>
+        <span class="en">Poster on rapid tectonic deformation at the Chungliao Tunnel at an EAGE workshop, Bucharest, Romania.</span>
+        <span class="zh">於羅馬尼亞布加勒斯特 EAGE Workshop 發表中寮隧道快速構造變形海報。</span></li>
+      <li class="row"><span class="date">Jun 2026</span>
+        <span class="en">Poster on a decade of InSAR time series in SW Taiwan at FRINGE 2026, Kraków, Poland.</span>
+        <span class="zh">於波蘭克拉科夫 FRINGE 2026 發表臺灣西南部十年 InSAR 時間序列海報。</span></li>
+      <li class="row"><span class="date">Jan 2026</span>
+        <span class="en">Second place in the Student Oral Paper Competition of the Geodetic Society (中華民國測地學會).</span>
+        <span class="zh">榮獲 2026 中華民國測地學會學生口頭論文競賽第二名。</span></li>
+      <li class="row"><span class="date">2025</span>
+        <span class="en">Started a dual-degree PhD at TIGP-ESS (Academia Sinica &amp; NTU) and Université Grenoble Alpes.</span>
+        <span class="zh">開始攻讀 TIGP-ESS（中研院 × 臺大）與法國格勒諾布爾-阿爾卑斯大學之雙學位博士。</span></li>
+      <li class="row"><span class="date">2025</span>
+        <span class="en">Fast report on surface deformation of the 2025 Dapu earthquake published in <em>TAO</em>.</span>
+        <span class="zh">2025 大埔地震地表變形快報刊登於 <em>TAO</em> 期刊。</span></li>
+      <li class="row"><span class="date">Oct 2025</span>
+        <span class="en">Posters at APSAR 2025 (Matsue) and the FY2025 JAXA Earth Observation PI Meeting (Tokyo), Japan.</span>
+        <span class="zh">於日本松江 APSAR 2025 及東京 FY2025 Joint PI Meeting of JAXA Earth Observation Missions 發表海報。</span></li>
+      <li class="row"><span class="date">Apr 2025</span>
+        <span class="en">Poster at EGU General Assembly 2025, Vienna.</span>
+        <span class="zh">於維也納 EGU 2025 年會發表海報。</span></li>
+    </ul>
+  </section>
+
+  <section id="publications">
+    <h2><span class="en">Publications</span><span class="zh">著作</span></h2>
+    <div class="pub">
+      <div class="title">New geological hazards caused by the interaction between active faults and mobile shale in southwestern Taiwan mountain belt</div>
+      <div class="authors"><span class="me">Wang, I.-T.</span>, Ching, K.-E., Pathier, E., Chen, S.-C., Yang, M., Chang, W.-L., Chuang, R. Y., Le Béon, M., Chen, C.-L.</div>
+      <div class="venue">Manuscript <span class="status"><span class="en">in prep.</span><span class="zh">撰寫中</span></span></div>
+    </div>
+    <div class="pub">
+      <div class="title">Surface ruptures of the 2022 Guanshan–Chihshang earthquake sequence, eastern Taiwan: Implications for fault behavior and recurrence</div>
+      <div class="authors">Chuang, R. Y., Lee, Z., Chiang, C.-J., Lin, L.-C. J., Chen, L., Jiang, Y.-W., Chao, C.-M., Lin, G.-P., <span class="me">Wang, I.-T.</span></div>
+      <div class="venue">Bulletin of the Seismological Society of America, 116(1), 94–110 (2025)</div>
+      <div class="btns"><a href="https://doi.org/10.1785/0120250120">DOI</a></div>
+    </div>
+    <div class="pub">
+      <div class="title">Fast report: surface deformation associated with the 2025 Dapu earthquake</div>
+      <div class="authors">Lee, Z., Chuang, R. Y.*, <span class="me">Wang, I.-T.</span>, Chen, L. S., Chang, W.-L., Chiu, C.-Y., Ching, K.-E., Guo, S.-W., Chen, C.-L.</div>
+      <div class="venue">Terrestrial, Atmospheric and Oceanic Sciences, 36, 11 (2025)</div>
+      <div class="btns"><a href="https://doi.org/10.1007/s44195-025-00090-0">DOI</a></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2><span class="en">Education</span><span class="zh">學歷</span></h2>
+    <ul class="list timeline">
+      <li class="row"><span class="date">2025 – <span class="en">now</span><span class="zh">迄今</span></span><div>
+        <strong class="en">PhD Student (dual degree)</strong><strong class="zh">博士生（雙學位）</strong>
+        <div class="sub en">Academia Sinica &amp; National Taiwan University — Taiwan International Graduate Program (TIGP-ESS)</div>
+        <div class="sub zh">中央研究院 × 國立臺灣大學 — 臺灣國際研究生學程 地球系統科學學程（TIGP-ESS）</div>
+        <div class="sub en">Université Grenoble Alpes, ISTerre</div>
+        <div class="sub zh">法國格勒諾布爾-阿爾卑斯大學，ISTerre 地球科學研究所</div></div></li>
+
+      <li class="row"><span class="date">2022 – 2024</span><div>
+        <strong class="en">M.S., Dept. of Geomatics</strong><strong class="zh">碩士，測量及空間資訊學系</strong>
+        <div class="sub en">National Cheng Kung University</div><div class="sub zh">國立成功大學</div>
+        <div class="sub en">Thesis: <em>Revisiting rapid surface deformation in southwestern Taiwan using GNSS and ALOS InSAR</em> (in Chinese) · Advisor: Kuo-En Ching</div>
+        <div class="sub zh">碩士論文：《利用GNSS和ALOS InSAR重現臺灣西南部快速地表變形》· 指導教授：景國恩</div></div></li>
+
+      <li class="row"><span class="date">2018 – 2022</span><div>
+        <strong class="en">B.S., Dept. of Geomatics (minor in Earth Sciences)</strong><strong class="zh">學士，測量及空間資訊學系（輔系：地球科學）</strong>
+        <div class="sub en">National Cheng Kung University</div><div class="sub zh">國立成功大學</div></div></li>
+    </ul>
+  </section>
+
+  <section id="experience">
+    <h2><span class="en">Research Experience</span><span class="zh">研究經歷</span></h2>
+    <ul class="list timeline">
+      <li class="row"><span class="date">2025.05 – 09</span><div>
+        <strong class="en">Scientific Computing Engineer</strong><strong class="zh">科學計算工程師</strong>
+        <div class="sub">ISTerre, Grenoble, France</div>
+        <ul class="en"><li>InSAR processing of Sentinel-1 and ALOS-2 data in SW Taiwan with NSBAS</li><li>Script editing and tool development for the NSBAS workflow</li></ul>
+        <ul class="zh"><li>以 NSBAS 處理臺灣西南部 Sentinel-1 與 ALOS-2 InSAR 資料</li><li>NSBAS 處理流程之腳本修改與工具開發</li></ul></div></li>
+
+      <li class="row"><span class="date">2024.09 – 2025.05</span><div>
+        <strong class="en">Research Assistant</strong><strong class="zh">研究助理</strong>
+        <div class="sub en">Dept. of Geography, National Taiwan University</div>
+        <div class="sub zh">國立臺灣大學 地理環境資源學系</div>
+        <ul class="en"><li>InSAR processing of ALOS-2 and Sentinel-1 data with ISCE and SNAP</li><li>FORMOSAT Satellite Science Software Application and Value-Added Project</li><li>Python scripts for automatically capturing co-seismic displacement with Sentinel-1</li></ul>
+        <ul class="zh"><li>以 ISCE 與 SNAP 處理 ALOS-2 與 Sentinel-1 InSAR 資料</li><li>福衛衛星科學軟體應用與加值計畫</li><li>開發自動擷取 Sentinel-1 同震位移的 Python 程式</li></ul></div></li>
+
+      <li class="row"><span class="date">2023.09 – 10</span><div>
+        <strong class="en">Work Visit, Seismic Cycle Team</strong><strong class="zh">短期研究訪問，地震循環團隊</strong>
+        <div class="sub">ISTerre, Grenoble, France</div>
+        <ul class="en"><li>InSAR and GNSS processing of ALOS-2 data</li><li>Part of the French–Taiwanese ANR-MOST project Active-SW</li></ul>
+        <ul class="zh"><li>ALOS-2 之 InSAR 與 GNSS 資料處理</li><li>臺法 ANR-MOST 合作計畫 Active-SW 之一部分</li></ul></div></li>
+
+      <li class="row"><span class="date">2022.07 – 08</span><div>
+        <strong class="en">Summer Intern</strong><strong class="zh">暑期實習生</strong>
+        <div class="sub en">Institute of Earth Sciences, Academia Sinica, Taipei, Taiwan</div>
+        <div class="sub zh">中央研究院 地球科學研究所，臺北</div>
+        <ul class="en"><li>UAV LiDAR and photogrammetry for surveying and interpreting the development of geological structures</li></ul>
+        <ul class="zh"><li>以無人機 LiDAR 與攝影測量調查並判釋地質構造之發育</li></ul></div></li>
+
+      <li class="row"><span class="date">2019.07 – 08</span><div>
+        <strong class="en">Summer Intern</strong><strong class="zh">暑期實習生</strong>
+        <div class="sub en">Center for GIS, Research Center for Humanities and Social Sciences (RCHSS), Academia Sinica, Taipei, Taiwan</div>
+        <div class="sub zh">中央研究院 人文社會科學研究中心 地理資訊科學研究專題中心，臺北</div>
+        <ul class="en"><li>Program for converting between Chinese, Western and Julian calendars (PHP, web crawler)</li></ul>
+        <ul class="zh"><li>中曆、西曆與儒略曆轉換程式（PHP、網路爬蟲）</li></ul></div></li>
+    </ul>
+  </section>
+
+  <section id="talks">
+    <h2><span class="en">Conference Presentations</span><span class="zh">研討會發表</span></h2>
+    <ul class="list" data-collapse="4">
+      <li class="row"><span class="date">2026</span><span><strong>Surface deformation and fault creep in southwestern Taiwan from a decade of Sentinel-1 and ALOS-2 InSAR time series</strong>
+        <span class="talk-authors"><span class="me">Wang, I.-T.</span>, Pathier, E., Chuang, R. Y., Chen, Y.-G.</span>
+        <span class="sub"><span class="en">Poster</span><span class="zh">海報</span>, <span class="en">2nd TIGP-ESS Student Poster Presentation Competition, Academia Sinica, Taipei, Taiwan</span><span class="zh">第二屆 TIGP-ESS 學生海報競賽，中央研究院，臺北</span></span>
+        <span class="award"><span class="en">Peer Recognition Award</span><span class="zh">人氣獎</span></span></span></li>
+      <li class="row"><span class="date">2026</span><span><strong>Revisiting rapid tectonic deformation in southwestern Taiwan using geodetic data: Case study in Chungliao Tunnel</strong>
+        <span class="talk-authors"><span class="me">Wang, I.-T.</span>, Ching, K.-E., Pathier, E., Chuang, R. Y.</span>
+        <span class="sub"><span class="en">Poster</span><span class="zh">海報</span>, <span class="en">EAGE Workshop, Bucharest, Romania</span><span class="zh">EAGE Workshop，羅馬尼亞布加勒斯特</span></span></span></li>
+      <li class="row"><span class="date">2026</span><span><strong>Surface deformation and fault creep in southwestern Taiwan from a decade of Sentinel-1 and ALOS-2 InSAR time series</strong>
+        <span class="talk-authors"><span class="me">Wang, I.-T.</span>, Pathier, E., Chuang, R. Y., Chen, Y.-G.</span>
+        <span class="sub"><span class="en">Poster</span><span class="zh">海報</span>, <span class="en">FRINGE 2026, Kraków, Poland</span><span class="zh">FRINGE 2026，波蘭克拉科夫</span></span></span></li>
+      <li class="row"><span class="date">2026</span><span><strong>Mitigating phase unwrapping errors in large coseismic displacement via fringe reconstruction</strong>
+        <span class="talk-authors"><span class="me">Wang, I.-T.</span>, Chuang, R. Y.</span>
+        <span class="sub"><span class="en">Oral</span><span class="zh">口頭</span>, <span class="en">Student Oral Paper Competition, Geodetic Society (中華民國測地學會), Pingtung, Taiwan</span><span class="zh">中華民國測地學會 學生口頭論文競賽，屏東</span></span>
+        <span class="award"><span class="en">2nd Place</span><span class="zh">第二名</span></span></span></li>
+      <li class="row"><span class="date">2025</span><span><strong>Revisiting rapid surface deformation in southwestern Taiwan using GNSS and ALOS-2 InSAR data: Case study in Chungliao Tunnel</strong>
+        <span class="talk-authors"><span class="me">Wang, I.-T.</span>, Ching, K.-E., Pathier, E., Chuang, R. Y.</span>
+        <span class="sub"><span class="en">Poster</span><span class="zh">海報</span>, <span class="en">APSAR 2025, Matsue, Japan</span><span class="zh">APSAR 2025，日本松江</span></span></span></li>
+      <li class="row"><span class="date">2025</span><span><strong>Revisiting rapid tectonic deformations in southwestern Taiwan using GNSS and ALOS InSAR data: Case study in Chungliao Tunnel</strong>
+        <span class="talk-authors"><span class="me">Wang, I.-T.</span>, Ching, K.-E., Pathier, E., Chuang, R. Y.</span>
+        <span class="sub"><span class="en">Poster</span><span class="zh">海報</span>, <span class="en">FY2025 Joint PI Meeting of JAXA Earth Observation Missions, Tokyo, Japan</span><span class="zh">FY2025 Joint PI Meeting of JAXA Earth Observation Missions，日本東京</span></span></span></li>
+      <li class="row"><span class="date">2025</span><span><strong>Revisiting rapid surface deformation in southwestern Taiwan using GNSS and ALOS-2 InSAR data: Case study in Chungliao Tunnel</strong>
+        <span class="talk-authors"><span class="me">Wang, I.-T.</span>, Ching, K.-E., Pathier, E.</span>
+        <span class="sub"><span class="en">Poster</span><span class="zh">海報</span>, EGU General Assembly 2025, Vienna, Austria (EGU25-16771)</span></span></li>
+      <li class="row"><span class="date">2024</span><span><strong>Revisiting ultra-rapid surface deformation in SW Taiwan using GNSS and ALOS-2 InSAR data</strong>
+        <span class="talk-authors"><span class="me">Wang, I.-T.</span>, Ching, K.-E., Pathier, E., Hsiao, S.-H., Tsai, P.-C.</span>
+        <span class="sub"><span class="en">Oral</span><span class="zh">口頭</span>, 9th France-Taiwan Symposium in Earth Sciences (FTSES), Penghu, Taiwan</span></span></li>
+      <li class="row"><span class="date">2023</span><span><strong>Investigating large tectonic deformation in SW Taiwan using GNSS and ALOS-2 InSAR data</strong>
+        <span class="talk-authors"><span class="me">Wang, I.-T.</span>, Ching, K.-E., Pathier, E., Hsiao, S.-H., Tsai, P.-C., Chen, C.-J.</span>
+        <span class="sub"><span class="en">Poster</span><span class="zh">海報</span>, FRINGE 2023, Leeds, UK</span></span></li>
+      <li class="row"><span class="date">2023</span><span><strong>Using geodetic data and InSAR to explore the hypothesis of mud diapir-controlled structural detachment in southwestern Taiwan <span class="en lang-note">(in Chinese)</span></strong>
+        <span class="talk-authors"><span class="me">Wang, I.-T.</span>, Ching, K.-E., Pathier, E., Hsiao, S.-H., Tsai, P.-C., Chen, C.-J.</span>
+        <span class="sub"><span class="en">Poster</span><span class="zh">海報</span>, <span class="en">41st Conference on Surveying and Geomatics, Hsinchu, Taiwan</span><span class="zh">第 41 屆測量及空間資訊研討會，新竹</span></span></span></li>
+    </ul>
+  </section>
+
+  <section id="honors">
+    <h2><span class="en">Honors &amp; Funding</span><span class="zh">獲獎與補助</span></h2>
+    <ul class="list" data-collapse="4">
+      <li class="row"><span class="date">2026</span><span class="en">Peer Recognition Award, 2nd TIGP-ESS Student Poster Presentation Competition, Academia Sinica</span><span class="zh">中央研究院 第二屆 TIGP-ESS 學生海報競賽 人氣獎</span></li>
+      <li class="row"><span class="date">2026</span><span class="en">2nd Place, Student Oral Paper Competition, Geodetic Society (中華民國測地學會)</span><span class="zh">中華民國測地學會學生口頭論文競賽 第二名</span></li>
+      <li class="row"><span class="date">2023</span><span class="en">NSTC funding for attending an international conference</span><span class="zh">國科會補助出席國際學術會議</span></li>
+      <li class="row"><span class="date">2023</span><span class="en">NCKU scholarship for attending international academic conferences</span><span class="zh">成大補助學生出席國際學術會議獎學金</span></li>
+      <li class="row"><span class="date">2023</span><span class="en">NCKU Transnational Study &amp; Research Scholarship</span><span class="zh">成大跨國研修獎學金</span></li>
+      <li class="row"><span class="date">2022</span><span class="en">2nd Place, Poster Presentation, Summer Intern Program, Institute of Earth Sciences, Academia Sinica</span><span class="zh">中央研究院地球科學研究所暑期實習海報競賽 第二名</span></li>
+      <li class="row"><span class="date">2021.07 – 2022.02</span><div>
+        <span class="en">NSTC College Student Research Scholarship</span><span class="zh">國科會大專學生研究計畫</span>
+        <div class="sub en">In collaboration with the Taiwan Space Agency (TASA) on Open Data Cube</div>
+        <div class="sub zh">與國家太空中心（TASA）合作 Open Data Cube</div>
+        <ul class="en"><li>Built a database of FORMOSAT and SPOT optical imagery</li><li>Used vegetation recovery to assess the stability of landslide areas</li></ul>
+        <ul class="zh"><li>建置福衛與 SPOT 系列光學影像資料庫</li><li>以植生復育情形評估崩塌地之穩定性</li></ul></div></li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2><span class="en">Skills &amp; Languages</span><span class="zh">專長與語言</span></h2>
+    <div class="two">
+      <div><h3 class="en">Methods &amp; Tools</h3><h3 class="zh">方法與工具</h3>
+        <dl class="kv">
+          <dt><span class="en">Geodesy</span><span class="zh">大地測量</span></dt><dd>InSAR, GNSS</dd>
+          <dt><span class="en">Software</span><span class="zh">軟體</span></dt><dd>ISCE, MintPy, NSBAS, SNAP, GIS</dd>
+          <dt><span class="en">Programming</span><span class="zh">程式語言</span></dt><dd>Python, MATLAB</dd>
+        </dl></div>
+      <div><h3 class="en">Languages</h3><h3 class="zh">語言</h3>
+        <dl class="kv">
+          <dt><span class="en">Mandarin</span><span class="zh">中文</span></dt><dd><span class="en">Native</span><span class="zh">母語</span></dd>
+          <dt><span class="en">English</span><span class="zh">英文</span></dt><dd><span class="en">Advanced</span><span class="zh">進階</span></dd>
+          <dt><span class="en">French</span><span class="zh">法文</span></dt><dd><span class="en">Beginner</span><span class="zh">初級</span></dd>
+        </dl></div>
+    </div>
+  </section>
+
+  <section id="teaching">
+    <h2><span class="en">Teaching</span><span class="zh">教學</span></h2>
+    <ul class="list">
+      <li class="row"><span class="date">2021 – 2024</span><div>
+        <strong class="en">Teaching Assistant, Dept. of Geomatics</strong><strong class="zh">教學助理，測量及空間資訊學系</strong>
+        <div class="sub en">National Cheng Kung University</div><div class="sub zh">國立成功大學</div>
+        <div class="sub en">Surveying · Elementary Surveying · Engineering Statistics · Introduction to Geophysics · Satellite Positioning · Geodesy and Satellite Positioning Practice · Application of Geodetic Techniques to Crustal Deformation · Geological Disasters and Their Related Geodetic Technology</div>
+        <div class="sub zh">測量學 · 基礎測量學 · 工程統計 · 地球物理概論 · 衛星定位 · 大地測量與衛星定位實習 · 大地測量技術於地殼變形之應用 · 地質災害與相關大地測量技術</div></div></li>
+    </ul>
+  </section>
+</main>
+
+<a href="#" class="to-top" id="toTop" aria-label="Back to top" title="Back to top">↑</a>
+
+<svg class="sat" id="sat" viewBox="0 0 270 340" aria-hidden="true" focusable="false">
+  <!-- side-looking radar satellite: the beam leaves the satellite downward and to the right (32.5 deg off-nadir) -->
+  <defs><linearGradient id="satBeam" x1="0" y1="0" x2=".7" y2="1">
+    <stop offset="0" stop-color="currentColor" stop-opacity=".4"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+  </linearGradient></defs>
+  <polygon class="beam" points="28,33 138,312 235,251" fill="url(#satBeam)"/>
+  <rect x="23" y="23" width="10" height="10" rx="2" fill="currentColor"/>
+  <rect x="7" y="25.5" width="14" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="35" y="25.5" width="14" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="21" y1="28" x2="23" y2="28" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="33" y1="28" x2="35" y2="28" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+
+<footer><div class="wrap">© 2026 I-Ting Wang 王奕婷 · <span class="en">Last updated December 2026</span><span class="zh">最後更新：2026 年 12 月</span></div></footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    function setLang(l) {
+      root.lang = l === 'zh' ? 'zh-Hant' : 'en';
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+    setLang(q || saved || (/^zh/i.test(navigator.language) ? 'zh' : 'en'));
+    document.getElementById('langBtn').addEventListener('click', function () {
+      setLang(root.lang === 'en' ? 'zh' : 'en');
+    });
+
+    // collapse long lists: show the first N items, with a button to show the rest
+    document.querySelectorAll('ul[data-collapse]').forEach(function (ul) {
+      var n = +ul.getAttribute('data-collapse'), items = ul.children, extra = items.length - n;
+      if (extra < 2) return;                       // not worth hiding a single item
+      for (var i = n; i < items.length; i++) items[i].classList.add('is-hidden');
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'more-btn'; btn.setAttribute('aria-expanded', 'false');
+      var label = function (open) {
+        btn.innerHTML = open
+          ? '<span class="en">Show less</span><span class="zh">收合</span>'
+          : '<span class="en">Show all ' + items.length + '</span><span class="zh">顯示全部 ' + items.length + ' 項</span>';
+      };
+      label(false);
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        for (var i = n; i < items.length; i++) items[i].classList.toggle('is-hidden', !open);
+        btn.setAttribute('aria-expanded', open); label(open);
+        if (!open) ul.closest('section').scrollIntoView({ block: 'start' });
+      });
+      ul.after(btn);
+    });
+
+    // show the back-to-top button once the visitor has scrolled down a bit
+    var toTop = document.getElementById('toTop');
+    var onScroll = function () { toTop.classList.toggle('show', window.scrollY > 600); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // satellite: fly north-south (or south-north) along the left side of the window, then wait and fly again
+    var sat = document.getElementById('sat');
+    if (sat && sat.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var rand = function (a, b) { return a + Math.random() * (b - a); };
+      var fly = function () {
+        var W = innerWidth, H = innerHeight;
+        var x = rand(Math.max(30, W * 0.04), Math.max(40, W * 0.2)), drift = rand(-20, 20);
+        var a = [x, -80], b = [x + drift, H + 80];
+        if (Math.random() < 0.5) { var t = a; a = b; b = t; }      // ascending or descending pass
+        var tf = function (p) { return 'translate(' + p[0] + 'px,' + p[1] + 'px)'; };
+        var anim = sat.animate([
+          { transform: tf(a), opacity: 0 },
+          { opacity: .6, offset: .08 },
+          { opacity: .6, offset: .92 },
+          { transform: tf(b), opacity: 0 }
+        ], { duration: (H + 160) / 40 * 1000, easing: 'linear' });
+        anim.onfinish = function () { setTimeout(fly, rand(4000, 10000)); };
+      };
+      setTimeout(fly, 1500);
+    }
+
+    // reveal sections on scroll, and highlight the current section in the nav
+    if ('IntersectionObserver' in window) {
+      root.classList.add('js');
+      var sections = document.querySelectorAll('main section');
+      var reveal = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); reveal.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      sections.forEach(function (s) { reveal.observe(s); });
+
+      var links = {};
+      document.querySelectorAll('nav .navlinks a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && links[e.target.id]) {
+            Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+            links[e.target.id].classList.add('active');
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      sections.forEach(function (s) { spy.observe(s); });
+    }
+  })();
+
+  // Email: address assembled only on interaction, so it is not in the HTML source
+  (function () {
+    var a = document.getElementById('mailBtn');
+    if (!a) return;
+    function rev(s) { return s.split('').reverse().join(''); }
+    function arm() { a.href = 'mai' + 'lto:' + rev(a.dataset.u) + String.fromCharCode(64) + rev(a.dataset.d); }
+    ['mouseenter', 'focus', 'touchstart'].forEach(function (ev) { a.addEventListener(ev, arm, { once: true, passive: true }); });
+    a.addEventListener('click', function (e) { if (a.getAttribute('href') === '#') { e.preventDefault(); arm(); window.location.href = a.href; } });
+  })();
+</script>
+</body>
+</html>
