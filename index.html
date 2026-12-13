@@ -215,6 +215,22 @@
                animation: beam 1.6s ease-in-out infinite, sweep 4s ease-in-out infinite; }
   @keyframes sweep { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
   @keyframes beam { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+  /* --- email popover --- */
+  .hero-side .links { position: relative; }
+  .mail-pop { position: absolute; z-index: 30; bottom: calc(100% + 8px); left: 0; width: max-content; max-width: min(320px, 90vw);
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.10); font: 14px var(--sans);
+    opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .15s ease, transform .15s ease; }
+  .mail-pop.open { opacity: 1; transform: none; pointer-events: auto; }
+  .mail-pop .addr { font-weight: 500; color: var(--fg); user-select: all; word-break: break-all; }
+  .mail-pop .acts { display: flex; gap: 8px; margin-top: 10px; }
+  .mail-pop button, .mail-pop a.act { font: 13px var(--sans); border: 1px solid var(--line); background: var(--card); color: var(--fg);
+    border-radius: 999px; padding: 4px 12px; cursor: pointer; text-decoration: none; }
+  .mail-pop button:hover, .mail-pop a.act:hover { border-color: var(--accent); color: var(--accent); }
+  .mail-pop button.copy { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .mail-pop button.copy:hover { color: var(--bg); filter: brightness(1.08); }
+  @media (prefers-reduced-motion: reduce) { .mail-pop { transition: none; } }
 </style>
 </head>
 <body>
@@ -591,15 +607,47 @@
     }
   })();
 
-  // Email: address assembled only on interaction, so it is not in the HTML source
+  // Email: address assembled only on interaction, so it is not in the HTML source.
+  // Click opens a small popover with the address, a Copy button and an "open mail app" link.
   (function () {
     var a = document.getElementById('mailBtn');
     if (!a) return;
-    function rev(s) { return s.split('').reverse().join(''); }
-    function arm() { a.href = 'mai' + 'lto:' + rev(a.dataset.u) + String.fromCharCode(64) + rev(a.dataset.d); }
-    ['mouseenter', 'focus', 'touchstart'].forEach(function (ev) { a.addEventListener(ev, arm, { once: true, passive: true }); });
-    a.addEventListener('click', function (e) { if (a.getAttribute('href') === '#') { e.preventDefault(); arm(); window.location.href = a.href; } });
+    function rev(t) { return t.split('').reverse().join(''); }
+    function addr() { return rev(a.dataset.u) + String.fromCharCode(64) + rev(a.dataset.d); }
+    function bi(en, zh) { return '<span class="en">' + en + '</span><span class="zh">' + zh + '</span>'; }
+    var pop = null;
+    function build() {
+      pop = document.createElement('div');
+      pop.className = 'mail-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Email address');
+      pop.innerHTML = '<div class="addr"></div><div class="acts">' +
+        '<button type="button" class="copy">' + bi('Copy', '複製') + '</button>' +
+        '<a class="act" href="#">' + bi('Open mail app', '開啟郵件程式') + '</a></div>';
+      pop.querySelector('.addr').textContent = addr();
+      pop.querySelector('a.act').href = 'mai' + 'lto:' + addr();
+      var btn = pop.querySelector('.copy');
+      btn.addEventListener('click', function () {
+        var done = function () { btn.innerHTML = bi('Copied ✓', '已複製 ✓'); setTimeout(function () { btn.innerHTML = bi('Copy', '複製'); }, 1800); };
+        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(addr()).then(done, fallback); } else { fallback(); }
+        function fallback() { var r = document.createRange(); r.selectNodeContents(pop.querySelector('.addr'));
+          var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
+      });
+      a.parentNode.appendChild(pop);
+    }
+    function toggle(open) {
+      if (!pop) build();
+      pop.classList.toggle('open', open);
+      a.setAttribute('aria-expanded', open);
+    }
+    a.setAttribute('aria-haspopup', 'dialog'); a.setAttribute('aria-expanded', 'false');
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var opening = !(pop && pop.classList.contains('open'));
+      toggle(opening);
+    });
+    document.addEventListener('click', function (e) { if (pop && !pop.contains(e.target) && e.target !== a && !a.contains(e.target)) toggle(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop && pop.classList.contains('open')) { toggle(false); a.focus(); } });
   })();
+
 </script>
 </body>
 </html>
